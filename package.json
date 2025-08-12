@@ -1,0 +1,28 @@
+{
+    "name": "cx-backend",
+    "version": "1.0.0",
+    "description": "CX – Express + PostgreSQL API (TypeScript)",
+    "main": "dist/server.js",
+    "type": "commonjs",
+    "scripts": {
+        "start": "node dist/server.js",
+        "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+        "build": "tsc -p .",
+        "db:init": "node -e \"(async()=>{const fs=require('fs');const {Pool}=require('pg');require('dotenv').config();const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DB_SSL==='true'?{rejectUnauthorized:false}:false});const sql=fs.readFileSync('db/init.sql','utf8').split(/;\\s*(?:\\n|$)/).map(s=>s.trim()).filter(Boolean);for(const stmt of sql){await pool.query(stmt);}await pool.end();console.log('✔ DB init done');})().catch(e=>{console.error(e);process.exit(1);})\""
+    },
+    "license": "MIT",
+    "dependencies": {
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "express": "^4.19.2",
+        "pg": "^8.11.5"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.17",
+        "@types/express": "^4.17.21",
+        "@types/node": "^20.12.12",
+        "@types/pg": "^8.15.5",
+        "ts-node-dev": "^2.0.0",
+        "typescript": "^5.5.4"
+    }
+}
